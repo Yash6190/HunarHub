@@ -1,0 +1,48 @@
+.ab-page {
+  --ab-accent: var(--terracotta, #a34a32);
+  --ab-ink: var(--dark, #30231d);
+  --ab-muted: var(--muted, #6f6258);
+  --ab-line: var(--border, #e6d8c8);
+  width: min(92%, 1100px);
+  margin: 0 auto;
+  padding: 56px 0 80px;
+  color: var(--ab-ink);
+}
+.ab-page * { box-sizing: border-box; }
+.ab-page h1, .ab-page h2, .ab-page h3, .ab-page p { margin: 0; }
+
+.ab-hero { max-width: 680px; margin: 0 auto 56px; text-align: center; }
+.ab-eyebrow { color: var(--ab-accent); font-size: 12px; font-weight: 700; letter-spacing: 2.4px; text-transform: uppercase; }
+.ab-hero h1 { margin: 14px 0 16px; font-family: "Playfair Display", serif; font-size: clamp(42px, 6vw, 64px); font-weight: 500; line-height: 1.08; letter-spacing: -1.5px; }
+.ab-hero h1 em { color: var(--ab-accent); }
+.ab-lead { color: var(--ab-muted); font-size: 18px; line-height: 1.7; }
+
+.ab-content { display: grid; grid-template-columns: 1fr 1.1fr; gap: 24px; align-items: stretch; }
+.ab-story, .ab-mission { padding: 32px; border-radius: 20px; }
+.ab-story { border: 1px solid var(--ab-line); background: #fffaf3; }
+.ab-mission { background: #efe2cf; }
+.ab-content h2 { margin-bottom: 14px; font-family: "Playfair Display", serif; font-size: 28px; font-weight: 500; }
+.ab-content p { margin-bottom: 12px; color: var(--ab-muted); font-size: 16px; line-height: 1.75; }
+.ab-story strong { display: block; margin-top: 18px; color: var(--ab-accent); font-size: 17px; }
+
+.ab-pillars { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 24px; }
+.ab-pillar { padding: 26px; border: 1px solid var(--ab-line); border-radius: 18px; background: #fffaf3; }
+.ab-pillar span { color: var(--ab-accent); font-family: "Playfair Display", serif; font-size: 30px; }
+.ab-pillar h3 { margin: 8px 0; font-size: 19px; }
+.ab-pillar p { color: var(--ab-muted); font-size: 15px; line-height: 1.7; }
+
+.ab-cta { margin-top: 56px; padding: 44px 24px; border-radius: 22px; background: var(--ab-accent); color: #fff; text-align: center; }
+.ab-cta h2 { margin-bottom: 22px; font-family: "Playfair Display", serif; font-size: clamp(26px, 4vw, 34px); font-weight: 500; }
+.ab-cta div { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.ab-button { min-height: 46px; padding: 0 26px; border: 2px solid #fff; border-radius: 28px; background: transparent; color: #fff; font-family: inherit; font-size: 15px; font-weight: 600; cursor: pointer; }
+.ab-button.primary { background: #fff; color: var(--ab-accent); }
+.ab-button:hover { filter: brightness(0.93); }
+.ab-button:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+
+@media (max-width: 800px) {
+  .ab-page { padding: 36px 0 56px; }
+  .ab-hero { margin-bottom: 36px; }
+  .ab-lead { font-size: 16px; }
+  .ab-content, .ab-pillars { grid-template-columns: 1fr; }
+  .ab-story, .ab-mission { padding: 22px; }
+}

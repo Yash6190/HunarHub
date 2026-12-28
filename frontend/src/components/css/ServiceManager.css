@@ -1,0 +1,106 @@
+.service-manager {
+  --ink: #30231d;
+  --muted: #6f6258;
+  --line: #e6d8c8;
+  --accent: #a34a32;
+  --surface: #fffaf3;
+  --tint: #f5ebdf;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 40px 24px 72px;
+  color: var(--ink);
+}
+.service-manager * { box-sizing: border-box; }
+
+.service-manager-heading { margin-bottom: 28px; }
+.service-manager-eyebrow { display: none; }
+.service-manager-heading h1, .service-form-heading h2, .service-list-heading h2, .service-card-content h3, .service-empty-message h3 {
+  font-family: "Playfair Display", Georgia, serif;
+}
+.service-manager-heading h1 { margin: 0 0 6px; font-size: clamp(32px, 4vw, 42px); }
+.service-manager-heading h1 i { color: var(--accent); }
+.service-manager-heading p, .service-form-heading p, .service-list-heading p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.6; }
+
+.service-alert { position: sticky; top: 12px; z-index: 5; margin-bottom: 18px; padding: 13px 16px; border: 1px solid; border-radius: 12px; font-size: 14px; }
+.service-alert.error { color: #963c32; background: #f8e5e2; }
+.service-alert.success { color: #32623a; background: #e3f0e1; }
+
+.service-manager-layout { display: grid; grid-template-columns: minmax(300px, 0.85fr) minmax(0, 1.4fr); gap: 24px; align-items: start; }
+.service-form-card, .service-list-section { min-width: 0; padding: 26px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); }
+.service-form-heading { margin-bottom: 22px; padding-bottom: 16px; border-bottom: 1px solid var(--line); }
+.service-form-heading h2, .service-list-heading h2 { margin: 0 0 4px; font-size: 23px; }
+
+.service-field { display: flex; flex-direction: column; gap: 7px; margin-bottom: 18px; }
+.service-field label { font-size: 14px; font-weight: 600; }
+.service-field input, .service-field select, .service-field textarea {
+  width: 100%;
+  min-width: 0;
+  min-height: 46px;
+  padding: 11px 14px;
+  border: 1px solid #d9c8b5;
+  border-radius: 10px;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+  font-size: 15px;
+}
+.service-field textarea { resize: vertical; }
+.service-field input:focus, .service-field select:focus, .service-field textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(163, 74, 50, 0.18); }
+.service-field input[type="file"] { padding: 14px; border: 2px dashed #cdbba7; background: var(--tint); font-size: 13px; cursor: pointer; }
+.service-field input::file-selector-button { margin-right: 12px; padding: 8px 14px; border: 0; border-radius: 8px; background: var(--accent); color: #fff; font: inherit; cursor: pointer; }
+.service-field small { color: var(--muted); font-size: 12px; }
+.service-form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+.service-image-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(80px, 1fr)); gap: 10px; margin-bottom: 18px; }
+.service-image-preview { position: relative; height: 85px; overflow: hidden; border-radius: 10px; background: var(--tint); }
+.service-image-preview img, .service-card-images img { width: 100%; height: 100%; object-fit: cover; }
+.service-image-preview button { position: absolute; top: 5px; right: 5px; width: 28px; height: 28px; border: 0; border-radius: 50%; background: var(--ink); color: #fff; font-size: 17px; cursor: pointer; }
+
+.service-form-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+.service-primary-button, .service-cancel-button, .service-refresh-button, .service-card-actions button {
+  min-height: 42px;
+  padding: 0 18px;
+  border: 1px solid #d9c8b5;
+  border-radius: 10px;
+  background: #fff;
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.service-primary-button { flex: 1; min-height: 48px; border-color: var(--accent); background: var(--accent); color: #fff; font-size: 15px; }
+.service-manager button:hover:not(:disabled) { filter: brightness(0.93); }
+.service-manager button:focus-visible { outline: 3px solid #c7855c; outline-offset: 2px; }
+.service-manager button:disabled, .service-field input:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.service-list-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 20px; }
+.service-list { display: grid; gap: 16px; }
+.service-card { display: grid; grid-template-columns: 160px minmax(0, 1fr); gap: 18px; padding: 16px; border: 1px solid var(--line); border-radius: 14px; background: #fff; }
+.service-card-images { height: 160px; overflow: hidden; border-radius: 10px; background: var(--tint); }
+.service-no-image { display: grid; place-items: center; height: 100%; color: var(--muted); font-size: 12px; }
+.service-card-content { min-width: 0; overflow-wrap: anywhere; }
+.service-card-top { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+.service-status, .service-category { padding: 4px 10px; border-radius: 20px; background: var(--tint); color: var(--muted); font-size: 12px; font-weight: 600; text-transform: capitalize; }
+.service-status.pending { color: #76540f; background: #f9ecd0; }
+.service-status.approved { color: #32623a; background: #e3f0e1; }
+.service-status.rejected { color: #963c32; background: #f8e5e2; }
+.service-card-content h3 { margin: 0 0 5px; font-size: 20px; }
+.service-card-description { display: -webkit-box; overflow: hidden; margin: 0 0 10px; color: var(--muted); font-size: 14px; line-height: 1.5; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+.service-card-content > strong { display: block; color: var(--accent); font-size: 19px; }
+.service-card-content > small { display: block; margin-top: 3px; color: var(--muted); font-size: 12px; }
+.service-card-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.service-card-actions .service-delete-button { margin-left: auto; border-color: transparent; color: #963c32; }
+.service-rejection { padding: 9px 12px; border-radius: 8px; background: #f8e5e2; color: #963c32; font-size: 13px; }
+.service-empty-message { padding: 40px 16px; border: 1px dashed #cdbba7; border-radius: 12px; color: var(--muted); text-align: center; }
+.service-empty-message h3 { margin-top: 0; color: var(--ink); }
+
+@media (max-width: 900px) {
+  .service-manager-layout { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 560px) {
+  .service-manager { padding: 28px 14px 55px; }
+  .service-form-card, .service-list-section { padding: 16px; }
+  .service-form-row, .service-card { grid-template-columns: minmax(0, 1fr); }
+  .service-card-images { height: 180px; }
+}

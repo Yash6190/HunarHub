@@ -1,0 +1,289 @@
+
+/* =========================================
+   HUNARHUB - SERVICE DETAILS
+   Warm cream, white, brown and amber theme
+========================================= */
+
+.service-details-page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 35px 25px 60px;
+  color: #292929;
+  background: transparent;
+  min-height: 80vh;
+}
+
+/* BACK BUTTON */
+
+.back-button {
+  border: none;
+  background: transparent;
+  color: #a45e35;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  margin-bottom: 24px;
+  padding: 8px 0;
+  transition: color 0.2s ease;
+}
+
+.back-button:hover {
+  color: #814323;
+}
+
+/* MAIN LAYOUT */
+
+.service-details-container {
+  display: grid;
+  grid-template-columns: 1fr 0.9fr;
+  gap: 24px;
+  align-items: start;
+}
+
+/* CARDS */
+
+.service-information,
+.service-request-form {
+  background: #ffffff;
+  border: 1px solid #e9e5df;
+  border-radius: 17px;
+  padding: 24px;
+  box-shadow: 0 5px 18px rgba(50, 40, 30, 0.055);
+}
+
+/* SERVICE IMAGE */
+
+.service-main-image {
+  width: 100%;
+  height: 280px;
+  object-fit: cover;
+  display: block;
+  border-radius: 12px;
+  margin-bottom: 20px;
+  background: #f5f1eb;
+}
+
+/* SERVICE INFORMATION */
+
+.service-information h1 {
+  font-size: 27px;
+  font-weight: 750;
+  margin: 0 0 12px;
+  color: #202b3b;
+  letter-spacing: -0.4px;
+}
+
+.service-information p {
+  color: #747474;
+  font-size: 14px;
+  line-height: 1.75;
+  margin: 12px 0;
+}
+
+.service-information h3 {
+  margin-top: 20px;
+  font-size: 20px;
+  font-weight: 750;
+  color: #c47b29;
+}
+
+/* CATEGORY */
+
+.service-category {
+  display: inline-block;
+  background: #fff8ec;
+  color: #a56827 !important;
+  border: 1px solid #f0dcb9;
+  padding: 7px 12px;
+  border-radius: 30px;
+  font-size: 12px !important;
+  font-weight: 700;
+  margin: 5px 0 10px !important;
+}
+
+/* REQUEST FORM */
+
+.service-request-form h2 {
+  font-size: 23px;
+  font-weight: 750;
+  margin: 0 0 10px;
+  color: #202b3b;
+}
+
+.service-request-form > p {
+  color: #777777;
+  font-size: 13px;
+  line-height: 1.7;
+  margin-bottom: 23px;
+}
+
+/* FORM LAYOUT */
+
+.service-request-form form {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.service-request-form label {
+  font-size: 13px;
+  font-weight: 700;
+  color: #30343a;
+  margin-top: 7px;
+}
+
+/* INPUTS */
+
+.service-request-form input,
+.service-request-form textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px 13px;
+  border: 1px solid #d8d8d5;
+  border-radius: 9px;
+  font-size: 13px;
+  font-family: inherit;
+  outline: none;
+  background: #ffffff;
+  color: #30343a;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.service-request-form input::placeholder,
+.service-request-form textarea::placeholder {
+  color: #a3a3a3;
+}
+
+.service-request-form input:focus,
+.service-request-form textarea:focus {
+  border-color: #c58a48;
+  box-shadow: 0 0 0 3px rgba(197, 138, 72, 0.12);
+}
+
+.service-request-form textarea {
+  resize: vertical;
+  min-height: 110px;
+  line-height: 1.6;
+}
+
+.service-request-form input[type="file"] {
+  padding: 9px;
+  cursor: pointer;
+  background: #fafafa;
+  font-size: 12px;
+}
+
+.service-request-form input[type="file"]::file-selector-button {
+  background: #202b49;
+  color: #ffffff;
+  border: none;
+  border-radius: 7px;
+  padding: 9px 12px;
+  margin-right: 10px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* SELECTED IMAGES */
+
+.service-request-form form > p:not(.form-error) {
+  color: #777777;
+  font-size: 12px;
+  margin: 0;
+}
+
+/* SUBMIT BUTTON */
+
+.service-request-form button[type="submit"] {
+  margin-top: 13px;
+  padding: 13px 18px;
+  border: none;
+  border-radius: 30px;
+  background: linear-gradient(110deg, #d98208, #f3a000);
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 750;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(208, 135, 12, 0.18);
+  transition: all 0.2s ease;
+}
+
+.service-request-form button[type="submit"]:hover {
+  background: linear-gradient(110deg, #bd7106, #df9000);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(208, 135, 12, 0.25);
+}
+
+.service-request-form button[type="submit"]:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* ERROR */
+
+.form-error {
+  color: #b42318;
+  font-size: 13px;
+  background: #fff2f0;
+  border: 1px solid #f5d0ca;
+  padding: 11px 13px;
+  border-radius: 8px;
+}
+
+/* LOADING */
+
+.service-details-loading,
+.service-details-error {
+  text-align: center;
+  padding: 80px 20px;
+  font-size: 16px;
+  color: #777777;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+  .service-details-page {
+    padding: 22px 15px 45px;
+  }
+
+  .service-details-container {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .service-information,
+  .service-request-form {
+    padding: 20px;
+  }
+
+  .service-main-image {
+    height: 260px;
+  }
+
+  .service-information h1 {
+    font-size: 24px;
+  }
+
+  .service-request-form h2 {
+    font-size: 21px;
+  }
+}
+
+@media (max-width: 420px) {
+  .service-details-page {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  .service-information,
+  .service-request-form {
+    padding: 16px;
+  }
+
+  .service-main-image {
+    height: 200px;
+  }
+}

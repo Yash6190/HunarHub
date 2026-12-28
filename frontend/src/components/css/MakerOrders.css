@@ -1,0 +1,101 @@
+.maker-orders {
+  --ink: #30231d;
+  --muted: #6f6258;
+  --line: #e6d8c8;
+  --accent: #a34a32;
+  --surface: #fffaf3;
+  --tint: #f5ebdf;
+  width: min(92%, 1100px);
+  margin: 40px auto 72px;
+  color: var(--ink);
+}
+.maker-orders-header h1 { margin: 0; font-family: "Playfair Display", serif; font-size: 40px; }
+.maker-orders-header em { color: var(--accent); }
+.maker-orders-header p { margin: 6px 0 24px; color: var(--muted); }
+
+.maker-orders-summary { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+.maker-orders-summary > div { padding: 18px 20px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
+.maker-orders-summary span { display: block; color: var(--muted); font-size: 13px; }
+.maker-orders-summary strong { font-size: 26px; }
+
+.maker-orders-search input {
+  width: 100%;
+  min-height: 52px;
+  margin: 22px 0 6px;
+  padding: 0 20px;
+  border: 1px solid #d9c8b5;
+  border-radius: 28px;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+  font-size: 15px;
+}
+.maker-orders-search input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(163, 74, 50, 0.18); }
+
+.maker-orders-filter-section { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-top: 14px; }
+.maker-orders-filter-label { min-width: 110px; color: var(--muted); font-size: 13px; font-weight: 700; }
+.maker-orders-filters { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.maker-orders button {
+  min-height: 40px;
+  padding: 0 16px;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  background: var(--surface);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.maker-orders button:hover { border-color: var(--accent); }
+.maker-orders button.active, .maker-orders button[aria-pressed="true"] { border-color: var(--accent); background: var(--accent); color: #fff; }
+.maker-orders button:focus-visible { outline: 3px solid #c7855c; outline-offset: 2px; }
+
+.maker-orders-results { display: flex; align-items: baseline; justify-content: space-between; margin: 28px 0 14px; padding-top: 18px; border-top: 1px solid var(--line); }
+.maker-orders-results h2 { margin: 0; font-family: "Playfair Display", serif; font-size: 24px; }
+.maker-orders-results span { color: var(--muted); font-size: 14px; }
+
+.maker-orders-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); gap: 18px; }
+.maker-order-card { display: flex; flex-direction: column; padding: 22px; border: 1px solid var(--line); border-left: 6px solid #d9a441; border-radius: 16px; background: var(--surface); }
+.maker-order-card.delivered { border-left-color: #4d8a55; background: #f7faf4; }
+.maker-order-card.cancelled { border-left-color: #b9584c; background: #f6f1ee; opacity: 0.72; }
+.maker-order-card.processing, .maker-order-card.shipped { border-left-color: #4d7aa8; }
+
+.maker-order-top, .maker-order-item, .maker-order-bottom { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+.maker-order-top { align-items: flex-start; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+.maker-order-top > div:first-child { min-width: 0; overflow-wrap: anywhere; }
+.maker-order-top h3 { margin: 2px 0 4px; font-size: 17px; }
+.maker-order-top span, .maker-order-bottom span { color: var(--muted); font-size: 13px; }
+.maker-order-label { display: block; font-size: 11px !important; font-weight: 700; letter-spacing: 1.2px; }
+.maker-order-statuses { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
+
+.maker-order-item { padding: 14px 0; }
+.maker-order-item img, .maker-order-noimage { width: 60px; height: 60px; flex-shrink: 0; border-radius: 10px; object-fit: cover; }
+.maker-order-noimage { display: grid; place-items: center; background: #f1e5d3; color: var(--accent); font-size: 22px; }
+.maker-order-item-info { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.maker-order-item-info span { display: block; color: var(--muted); font-size: 13px; }
+
+.maker-order-bottom { margin-top: auto; padding-top: 14px; border-top: 1px solid var(--line); }
+.maker-order-bottom strong { font-size: 20px; }
+
+.maker-orders .order-status, .maker-orders .payment-status { padding: 4px 12px; border-radius: 20px; font-size: 12px !important; font-weight: 600; white-space: nowrap; }
+.maker-orders .order-status { background: #f9ecd0; color: #76540f !important; }
+.maker-orders .order-status.processing, .maker-orders .order-status.shipped { background: #e4edf7; color: #2f5680 !important; }
+.maker-orders .order-status.delivered { background: #e0efdf; color: #32623a !important; }
+.maker-orders .order-status.cancelled { background: #f5dfdc; color: #963c32 !important; }
+.maker-orders .payment-status { background: #f9ecd0; color: #76540f !important; }
+.maker-orders .payment-status.paid { background: #e0efdf; color: #32623a !important; }
+.maker-orders .payment-status.failed { background: #f5dfdc; color: #963c32 !important; }
+.maker-orders .payment-status.refunded { background: #ece8e3; color: #5b5149 !important; }
+.maker-orders .payment-status::before { content: "₹ "; }
+
+.maker-orders-empty, .maker-orders-message { padding: 48px 20px; border: 1px dashed #cdbba7; border-radius: 14px; text-align: center; }
+.maker-orders-empty p { color: var(--muted); }
+
+@media (max-width: 600px) {
+  .maker-orders-summary { grid-template-columns: 1fr 1fr; }
+  .maker-orders-header h1 { font-size: 32px; }
+  .maker-order-card { padding: 16px; }
+  .maker-orders-filter-label { min-width: 100%; }
+}

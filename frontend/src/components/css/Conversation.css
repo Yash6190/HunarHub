@@ -1,0 +1,234 @@
+
+.conversation-page {
+  min-height: 80vh;
+  padding: 35px 20px;
+  background: #f8f5ef;
+}
+
+.conversation-container {
+  max-width: 850px;
+  margin: 0 auto;
+  background: #fff;
+  border: 1px solid #e8dfd2;
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.conversation-header {
+  padding: 24px;
+  background: #fff;
+  border-bottom: 1px solid #eee5d9;
+}
+
+.conversation-eyebrow {
+  color: #a47b52;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.conversation-header h2 {
+  margin: 8px 0 5px;
+  color: #493323;
+  font-size: 23px;
+}
+
+.conversation-header p {
+  margin: 0;
+  color: #887b70;
+  font-size: 14px;
+}
+
+.conversation-messages {
+  min-height: 400px;
+  max-height: 550px;
+  overflow-y: auto;
+  padding: 25px;
+  background: #faf8f4;
+}
+
+.conversation-empty {
+  text-align: center;
+  padding: 120px 15px;
+}
+
+.conversation-empty h3 {
+  color: #493323;
+  margin-bottom: 8px;
+}
+
+.conversation-empty p {
+  color: #887b70;
+  font-size: 14px;
+}
+
+.conversation-message-row {
+  display: flex;
+  margin-bottom: 18px;
+}
+
+.conversation-message-row.mine {
+  justify-content: flex-end;
+}
+
+.conversation-message-row.theirs {
+  justify-content: flex-start;
+}
+
+.conversation-bubble {
+  max-width: 75%;
+  padding: 13px 16px;
+  border-radius: 12px;
+  background: #fff;
+  border: 1px solid #e9e0d5;
+  color: #493323;
+  overflow-wrap: anywhere;
+}
+
+.conversation-message-row.mine .conversation-bubble {
+  background: #79583e;
+  color: #fff;
+  border-color: #79583e;
+}
+
+.conversation-bubble p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+}
+
+.conversation-sender {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  margin-bottom: 7px;
+  color: #a47b52;
+}
+
+.conversation-time {
+  display: block;
+  margin-top: 9px;
+  font-size: 10px;
+  opacity: 0.7;
+  text-align: right;
+}
+
+.conversation-images {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.conversation-images img {
+  width: 110px;
+  height: 100px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.conversation-form {
+  padding: 18px;
+  border-top: 1px solid #eee5d9;
+  background: #fff;
+}
+
+.conversation-form textarea {
+  width: 100%;
+  resize: vertical;
+  padding: 13px;
+  border: 1px solid #ddd2c5;
+  border-radius: 8px;
+  outline: none;
+  font-family: inherit;
+  font-size: 14px;
+  box-sizing: border-box;
+}
+
+.conversation-form textarea:focus {
+  border-color: #a47b52;
+}
+
+.conversation-form-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.conversation-attach {
+  color: #79583e;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.conversation-attach input {
+  display: none;
+}
+
+.conversation-form-bottom button {
+  padding: 11px 20px;
+  border: none;
+  border-radius: 7px;
+  background: #79583e;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.conversation-form-bottom button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.conversation-selected-images {
+  margin: 10px 0 0;
+  color: #79583e;
+  font-size: 12px;
+}
+
+.conversation-form-error,
+.conversation-error {
+  color: #b42318;
+}
+
+.conversation-form-error {
+  padding: 0 18px;
+  font-size: 13px;
+}
+
+.conversation-message {
+  padding: 40px 20px;
+  text-align: center;
+  color: #79583e;
+}
+
+@media (max-width: 600px) {
+  .conversation-page {
+    padding: 15px 10px;
+  }
+
+  .conversation-header {
+    padding: 18px;
+  }
+
+  .conversation-messages {
+    min-height: 350px;
+    padding: 15px;
+  }
+
+  .conversation-bubble {
+    max-width: 88%;
+  }
+
+  .conversation-form-bottom {
+    align-items: flex-start;
+  }
+
+  .conversation-form-bottom button {
+    padding: 10px 13px;
+  }
+}
