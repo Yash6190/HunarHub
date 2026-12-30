@@ -32,7 +32,6 @@ function ProductDetails() {
   const [makerProducts, setMakerProducts] = useState([]);
   const [suggestedProducts, setSuggestedProducts] = useState([]);
 
-  // Strict stock enforcement
   const availableStock = Math.max(0, Number(product?.stock ?? 0));
   const isOutOfStock = availableStock <= 0;
 
@@ -59,7 +58,6 @@ function ProductDetails() {
 
         setProduct(currentProduct);
 
-        // Fetch approved products for recommendations
         try {
           const productsResponse = await fetch(
             `${API_URL}/products`
@@ -135,7 +133,6 @@ function ProductDetails() {
     fetchProductDetails();
   }, [id]);
 
-  // Keep quantity within available stock
   useEffect(() => {
     if (availableStock <= 0) {
       setQuantity(1);
@@ -177,6 +174,8 @@ function ProductDetails() {
                 <img
                   src={getImageUrl(item.image)}
                   alt={item.name}
+                  loading="lazy"
+                  decoding="async"
                   onError={(e) => {
                     e.currentTarget.style.display = "none";
                   }}
@@ -264,7 +263,6 @@ function ProductDetails() {
         ← Back to shop
       </button>
 
-      {/* PRODUCT IMAGE + INFORMATION */}
       <div className="product-detail-grid">
         <div className="product-detail-image">
           {product.image ? (
@@ -272,6 +270,9 @@ function ProductDetails() {
               src={getImageUrl(product.image)}
               alt={product.name}
               className="maker-image"
+              loading="eager"
+              fetchPriority="high"
+              decoding="async"
               onError={(e) => {
                 e.currentTarget.style.display = "none";
               }}
@@ -302,7 +303,6 @@ function ProductDetails() {
             {formatPrice(product.price)}
           </h2>
 
-          {/* STOCK STATUS */}
           <div
             className={`product-stock-status ${
               isOutOfStock ? "stock-unavailable" : "stock-available"
@@ -352,7 +352,6 @@ function ProductDetails() {
             </div>
           </div>
 
-          {/* QUANTITY */}
           <div className="product-quantity-section">
             <label>Quantity</label>
 
@@ -379,7 +378,6 @@ function ProductDetails() {
             </div>
           </div>
 
-          {/* TOTAL */}
           <div className="product-quantity-total">
             <span>
               {formatPrice(product.price)} × {isOutOfStock ? 0 : quantity}
@@ -390,7 +388,6 @@ function ProductDetails() {
             </strong>
           </div>
 
-          {/* ACTIONS */}
           <div className="product-action-buttons">
             <button
               className="product-contact-button"
@@ -417,7 +414,6 @@ function ProductDetails() {
         </div>
       </div>
 
-      {/* FULL-WIDTH REVIEWS SECTION */}
       <section className="product-reviews-wrap">
         <div className="product-reviews-heading">
           <span>COMMUNITY FEEDBACK</span>
@@ -430,7 +426,6 @@ function ProductDetails() {
         <ReviewSection productId={product._id} />
       </section>
 
-      {/* MORE FROM THIS MAKER */}
       {makerProducts.length > 0 && (
         <section className="related-products-section">
           <div className="related-section-heading">
@@ -447,7 +442,6 @@ function ProductDetails() {
         </section>
       )}
 
-      {/* YOU MAY ALSO LIKE */}
       {suggestedProducts.length > 0 && (
         <section className="related-products-section">
           <div className="related-section-heading">
