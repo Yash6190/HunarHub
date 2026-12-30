@@ -527,20 +527,22 @@ function Shop() {
                           <div className="maker-image-wrapper">
 
                             {product.image ? (
+                              
                               <img
-                                src={getImageUrl(product.image)}
-                                alt={product.name}
-                                className="maker-image"
-                                onError={(e) => {
-                                  console.error(
-                                    "Image failed to load:",
-                                    e.currentTarget.src
-                                  );
+  src={getImageUrl(product.image)}
+  alt={product.name}
+  className="maker-image"
+  loading="lazy"
+  decoding="async"
+  onError={(e) => {
+    console.error(
+      "Image failed to load:",
+      e.currentTarget.src
+    );
 
-                                  e.currentTarget.style.display =
-                                    "none";
-                                }}
-                              />
+    e.currentTarget.style.display = "none";
+  }}
+/>
                             ) : (
                               <div className="maker-image-placeholder">
                                 No image available
