@@ -1,3 +1,4 @@
+
 const express = require("express");
 const router = express.Router();
 
@@ -47,8 +48,9 @@ router.post(
         });
       }
 
+      // Store Cloudinary URLs instead of local upload paths
       const referenceImages = (req.files || []).map(
-        (file) => `/uploads/${file.filename}`
+        (file) => file.path
       );
 
       const serviceRequest = await ServiceRequest.create({
@@ -56,9 +58,10 @@ router.post(
         customer: req.user._id,
         maker: service.maker,
         requirements: requirements.trim(),
-        budget: budget !== undefined && budget !== ""
-          ? Number(budget)
-          : null,
+        budget:
+          budget !== undefined && budget !== ""
+            ? Number(budget)
+            : null,
         preferredDate: preferredDate || null,
         referenceImages,
       });
@@ -89,8 +92,11 @@ router.get(
       const requests = await ServiceRequest.find({
         customer: req.user._id,
       })
-        .populate("service", "title category images startingPrice pricingType")
-       .populate("maker", "name storeName email")
+        .populate(
+          "service",
+          "title category images startingPrice pricingType"
+        )
+        .populate("maker", "name storeName email")
         .sort({ createdAt: -1 });
 
       res.status(200).json({ requests });
@@ -116,7 +122,10 @@ router.get(
       const requests = await ServiceRequest.find({
         maker: req.user._id,
       })
-        .populate("service", "title category images startingPrice pricingType")
+        .populate(
+          "service",
+          "title category images startingPrice pricingType"
+        )
         .populate("customer", "name email")
         .sort({ createdAt: -1 });
 
@@ -130,7 +139,6 @@ router.get(
     }
   }
 );
-
 
 // =====================================
 // MAKER: Accept or reject a service request
@@ -184,7 +192,6 @@ router.patch(
   }
 );
 
-
 // ============================================
 // MARK SERVICE REQUEST AS COMPLETED
 // PATCH /api/service-requests/:id/complete
@@ -234,6 +241,5 @@ router.patch(
     }
   }
 );
-
 
 module.exports = router;

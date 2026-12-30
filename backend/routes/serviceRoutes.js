@@ -10,8 +10,9 @@ const upload = require("../middleware/uploadMiddleware");
 
 const pricingTypes = ["fixed", "negotiable"];
 
+// Cloudinary returns the hosted image URL in file.path
 const getUploadedImages = (files = []) =>
-  files.map((file) => `/uploads/${file.filename}`);
+  files.map((file) => file.path);
 
 // Validate category and skill using the database
 const validateCategoryAndSkill = async (categoryName, skillName) => {
@@ -214,7 +215,10 @@ router.post(
         startingPrice: Number(startingPrice),
         pricingType: selectedPricingType,
         estimatedDuration: estimatedDuration.trim(),
+
+        // Cloudinary image URLs
         images: getUploadedImages(req.files),
+
         maker: req.user._id,
         status: "pending",
       });
@@ -379,6 +383,7 @@ router.put(
         }
       }
 
+      // Newly uploaded Cloudinary URLs
       const newImages = getUploadedImages(req.files);
       const updatedImages = [...retainedImages, ...newImages];
 
@@ -535,6 +540,8 @@ router.get(
         services,
       });
     } catch (error) {
+      console.error("Admin services error:", error);
+
       res.status(500).json({
         success: false,
         message: "Failed to fetch services.",
@@ -561,6 +568,8 @@ router.get(
         services,
       });
     } catch (error) {
+      console.error("Pending services error:", error);
+
       res.status(500).json({
         success: false,
         message: "Failed to fetch pending services.",
@@ -597,6 +606,8 @@ router.patch(
         service,
       });
     } catch (error) {
+      console.error("Approve service error:", error);
+
       res.status(400).json({
         success: false,
         message: "Failed to approve service.",
@@ -642,6 +653,8 @@ router.patch(
         service,
       });
     } catch (error) {
+      console.error("Reject service error:", error);
+
       res.status(400).json({
         success: false,
         message: "Failed to reject service.",

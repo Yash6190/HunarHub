@@ -14,10 +14,7 @@ const escapeRegex = (value) =>
 const validateStock = (stock) => {
   const value = Number(stock);
 
-  return (
-    Number.isInteger(value) &&
-    value >= 0
-  );
+  return Number.isInteger(value) && value >= 0;
 };
 
 // ==========================================
@@ -145,9 +142,10 @@ router.post(
         description,
         stock: Number(stock),
         trackInventory: true,
-        image: req.file
-          ? `/uploads/${req.file.filename}`
-          : "",
+
+        // Cloudinary hosted image URL
+        image: req.file ? req.file.path : "",
+
         maker: req.user._id,
         status: "pending",
       });
