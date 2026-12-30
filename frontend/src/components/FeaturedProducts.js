@@ -7,7 +7,6 @@ import "./css/FeaturedProducts.css";
 const COOKIE_NAME = "hunarhub_featured_products";
 const COOKIE_DAYS = 7;
 
-// Convert backend image paths into complete URLs
 function getImageUrl(image) {
   if (!image) return "";
 
@@ -23,7 +22,6 @@ function getImageUrl(image) {
   }${image}`;
 }
 
-// Read cookie
 function getCookie(name) {
   const cookies = document.cookie.split("; ");
 
@@ -44,7 +42,6 @@ function getCookie(name) {
   }
 }
 
-// Save cookie for 7 days
 function setCookie(name, value, days) {
   const maxAge = days * 24 * 60 * 60;
 
@@ -53,7 +50,6 @@ function setCookie(name, value, days) {
     `max-age=${maxAge}; path=/; SameSite=Lax`;
 }
 
-// Select random products
 function getRandomProducts(products, count = 3) {
   const shuffled = [...products];
 
@@ -95,7 +91,6 @@ export default function FeaturedProducts() {
           throw new Error("Invalid product data.");
         }
 
-        // Only use approved products
         const availableProducts = products.filter(
           (product) => product.status === "approved"
         );
@@ -109,7 +104,6 @@ export default function FeaturedProducts() {
 
         let selectedProducts = [];
 
-        // Reuse saved selection if products are still available
         if (Array.isArray(savedIds)) {
           selectedProducts = savedIds
             .map((id) =>
@@ -120,7 +114,6 @@ export default function FeaturedProducts() {
             .filter(Boolean);
         }
 
-        // Select new products if saved selection is incomplete
         const requiredCount = Math.min(
           3,
           availableProducts.length
@@ -211,13 +204,14 @@ export default function FeaturedProducts() {
                 key={product._id}
               >
 
-                {/* PRODUCT IMAGE */}
                 <div className="featured-image">
 
                   {product.image ? (
                     <img
                       src={getImageUrl(product.image)}
                       alt={product.name}
+                      loading="lazy"
+                      decoding="async"
                       onError={(e) => {
                         e.currentTarget.style.display = "none";
                         e.currentTarget.nextElementSibling.style.display =
@@ -242,7 +236,6 @@ export default function FeaturedProducts() {
 
                 </div>
 
-                {/* PRODUCT DETAILS */}
                 <div className="featured-card-content">
 
                   <span className="featured-maker">

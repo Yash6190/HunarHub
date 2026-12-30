@@ -216,6 +216,7 @@ export default function Signup() {
                   <option value="Tailor">Tailor</option>
                   <option value="Artisan">Artisan</option>
                   <option value="Small Vendor">Small Vendor</option>
+                     <option value="Other">Other</option>
                 </select>
               </div>
 
